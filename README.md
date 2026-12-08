@@ -4,8 +4,6 @@
 
 </div>
 
-<picture>
-  <img src="./github-metrics.svg" alt="GitHub metrics dashboard for 6-nithiss" width="100%">
-</picture>
+![GitHub public activity dashboard](./github-metrics.svg)
 
-<sub>Updated daily · Powered by <a href="https://github.com/lowlighter/metrics">GitHub Metrics</a></sub>
+<sub>Public GitHub data · Daily refresh · Private activity excluded</sub>
