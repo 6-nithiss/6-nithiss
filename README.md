@@ -1,16 +1,35 @@
-## Hi there 👋
+<div align="center">
 
-<!--
-**6-nithiss/6-nithiss** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+# 6-NITHISS
 
-Here are some ideas to get you started:
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&pause=1600&color=888888&center=true&vCenter=true&width=460&lines=Building+what+doesn%27t+exist+yet." alt="Building what doesn't exist yet." />
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+`ARTIFICIAL INTELLIGENCE` · `SOFTWARE DEVELOPMENT` · `ACCESSIBILITY`
+
+</div>
+
+---
+
+### 01 / Focus
+
+Exploring intelligent systems, computer vision, and accessible technology.
+
+### 02 / Building
+
+- AI-powered applications
+- Real-time human–computer interaction
+- Software that solves practical problems
+
+### 03 / Activity
+
+<div align="center">
+  <a href="https://github.com/6-nithiss">
+    <img src="https://github-readme-stats.vercel.app/api?username=6-nithiss&amp;show_icons=true&amp;hide_border=true&amp;theme=transparent&amp;hide_rank=true" alt="GitHub activity statistics" />
+  </a>
+</div>
+
+---
+
+<div align="center">
+  <sub>6-NITHISS / ALWAYS BUILDING</sub>
+</div>
