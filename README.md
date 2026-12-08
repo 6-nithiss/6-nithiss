@@ -1,27 +1,32 @@
 <div align="center">
-  <img src="./assets/profile-banner.svg" width="100%" alt="BUILD. BEYOND. — Building what doesn't exist yet." />
+
+![Nithiss — Building what doesn't exist yet.](assets/index-cover.svg)
+
 </div>
 
-### Hey, I'm Nithiss.
+I like building software that understands how people interact with the world — through movement, vision and language.
 
-I'm interested in the intersection of AI, software and human interaction — particularly systems that can see, interpret and respond to the world around them.
-
-**Building what doesn't exist yet.**
+**Currently exploring:** computer vision, on-device intelligence and accessible interfaces.
 
 ---
 
-<img src="./assets/focus.svg" width="100%" alt="Focus: intelligence, perception and interaction." />
+### 001 — Experiments
 
-### Current interests
+**Signal Lab** · A small browser experiment exploring the trade-off between responsive input and smooth motion.
 
-- Real-time gesture and motion recognition.
-- Accessible human–computer interfaces.
-- Running intelligent systems directly on devices.
+`JavaScript` &nbsp; `Canvas` &nbsp; `Signal processing`
 
-`Python` · `Machine Learning` · `Computer Vision` · `On-device AI`
+[Explore the source ↗](docs/index.html)
+
+<details>
+<summary><b>Inside the experiment</b></summary>
+
+The demo uses exponential smoothing to filter pointer and touch input. Change the smoothing coefficient to compare response speed and stability.
+
+No camera, AI model or external dependencies are required. Open the HTML file locally to run it.
+
+</details>
 
 ---
 
-<div align="center">
-  <sub>6 / N &nbsp; — &nbsp; WORK IN PROGRESS.</sub>
-</div>
+<sub>6—N / [REPOSITORIES](https://github.com/6-nithiss?tab=repositories) / [ACTIVITY](https://github.com/6-nithiss?tab=overview)</sub>
