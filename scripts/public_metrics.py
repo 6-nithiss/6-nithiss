@@ -1,131 +1,130 @@
-"""Generate a public-data-only GitHub analytics dashboard."""
+"""Daily dashboard from GitHub's public profile and public REST API."""
 import collections
 import datetime as dt
 import html
+from html.parser import HTMLParser
 import json
 import os
+import re
 import urllib.request
-import urllib.error
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 USER = "6-nithiss"
 NOW = dt.datetime.now(dt.timezone.utc)
-TZ = ZoneInfo("Asia/Kolkata")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
-API = "https://api.github.com"
-BG, PANEL, BORDER, TEXT, MUTED, BLUE, GREEN = "#0d1117", "#161b22", "#30363d", "#e6edf3", "#8b949e", "#58a6ff", "#3fb950"
+BG,PANEL,BORDER,TEXT,MUTED,BLUE,GREEN = "#0d1117","#0d1117","#30363d","#e6edf3","#8b949e","#58a6ff","#3fb950"
 
 def api(path):
-    for token in ([TOKEN, ""] if TOKEN else [""]):
-        headers = {"Accept":"application/vnd.github+json","User-Agent":"public-profile-dashboard","X-GitHub-Api-Version":"2022-11-28"}
-        if token:
-            headers["Authorization"] = "Bearer " + token
-        try:
-            with urllib.request.urlopen(urllib.request.Request(API + path, headers=headers), timeout=20) as r:
-                return json.load(r)
-        except (urllib.error.HTTPError, urllib.error.URLError):
-            if not token:
-                raise
+    headers = {"Accept":"application/vnd.github+json","User-Agent":"profile-dashboard"}
+    if TOKEN:
+        headers["Authorization"] = "Bearer " + TOKEN
+    with urllib.request.urlopen(urllib.request.Request("https://api.github.com"+path, headers=headers),timeout=20) as r:
+        return json.load(r)
 
-def paged(path, max_pages=3):
-    result = []
-    for p in range(1, max_pages+1):
-        batch = api(path + ("&" if "?" in path else "?") + f"per_page=100&page={p}")
-        result.extend(batch)
-        if len(batch) < 100:
-            break
-    return result
+class Calendar(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.days = {}
+        self.tips = {}
+        self.tip = None
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag in ("td","rect") and a.get("data-date") and a.get("data-level") is not None:
+            try:
+                d=dt.date.fromisoformat(a["data-date"])
+                level=int(a["data-level"])
+                count=int(a["data-count"]) if a.get("data-count","").isdigit() else None
+                self.days[d]=(level,a.get("id"),count)
+            except ValueError:
+                pass
+        if tag=="tool-tip" and a.get("for"):
+            self.tip=a["for"]
+            self.tips[self.tip]=""
+    def handle_data(self,data):
+        if self.tip:
+            self.tips[self.tip]+=data
+    def handle_endtag(self,tag):
+        if tag=="tool-tip":
+            self.tip=None
 
-user = api(f"/users/{USER}")
-repos = [r for r in paged(f"/users/{USER}/repos?type=owner") if not r.get("private")]
-events = paged(f"/users/{USER}/events/public")
-events = [e for e in events if e.get("public", True) and e.get("repo",{}).get("name","").lower() != f"{USER}/{USER}".lower()]
-languages = collections.Counter()
-for r in repos:
-    if r["name"].lower() == USER.lower() or r.get("fork"):
-        continue
-    for lang, size in api(f"/repos/{USER}/{r['name']}/languages").items():
-        languages[lang] += size
+def public_calendar():
+    # Deliberately anonymous: never send the workflow credential to this page.
+    req=urllib.request.Request(f"https://github.com/users/{USER}/contributions",headers={"User-Agent":"Mozilla/5.0","Accept":"text/html","Accept-Language":"en-US,en;q=0.9"})
+    with urllib.request.urlopen(req,timeout=25) as r:
+        source=r.read().decode("utf-8")
+    p=Calendar()
+    p.feed(source)
+    if len(p.days)<300:
+        raise ValueError("Public contribution calendar missing or incomplete")
+    days={}
+    for d,(level,ident,count) in p.days.items():
+        if count is None:
+            tip=p.tips.get(ident,"").strip()
+            m=re.search(r"([\d,]+) contributions?\b",tip,re.I)
+            if m:
+                count=int(m.group(1).replace(",",""))
+            elif level==0:
+                count=0
+        days[d]=(level,count)
+    return days
 
-dates = collections.Counter()
-hours = collections.Counter()
-weekdays = collections.Counter()
-kinds = collections.Counter()
-today = NOW.astimezone(TZ).date()
-for e in events:
-    t = dt.datetime.fromisoformat(e["created_at"].replace("Z","+00:00")).astimezone(TZ)
-    dates[t.date()] += 1
-    hours[t.hour] += 1
-    weekdays[t.weekday()] += 1
-    kinds[e["type"]] += 1
-
-svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="760" viewBox="0 0 900 760" role="img" aria-labelledby="title"><title id="title">Public GitHub analytics dashboard for 6-nithiss</title>']
-def rect(x,y,w,h,fill=PANEL,stroke=BORDER,rx=9):
+user=api(f"/users/{USER}")
+try:
+    days=public_calendar()
+except Exception as exc:
+    print("Contribution calendar unavailable:",type(exc).__name__)
+    days={}
+known=bool(days) and all(c is not None for _,c in days.values())
+total=sum(c for _,c in days.values()) if known else None
+active=sum(1 for level,_ in days.values() if level>0)
+svg=['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="535" viewBox="0 0 900 535" role="img"><title>GitHub profile metrics and public contribution calendar</title>']
+def rect(x,y,w,h,fill,stroke="none",rx=0):
     svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" stroke="{stroke}"/>')
 def text(x,y,s,size=14,color=TEXT,weight=400,anchor="start"):
     svg.append(f'<text x="{x}" y="{y}" font-family="Arial,Helvetica,sans-serif" font-size="{size}" font-weight="{weight}" fill="{color}" text-anchor="{anchor}">{html.escape(str(s))}</text>')
-def line(x1,y1,x2,y2,color=BORDER):
-    svg.append(f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{color}" fill="none"/>')
-def panel(x,y,w,h,title):
-    rect(x,y,w,h);text(x+17,y+27,title,15,BLUE,600)
-def chart(x,y,w,h,counts,labels):
-    top=max(1,max(counts,default=0)); slot=w/len(counts)
-    line(x,y+h,x+w,y+h)
-    for i,c in enumerate(counts):
-        bh=(h-14)*c/top; bx=x+i*slot+slot*.24
-        if c:
-            rect(round(bx,1),round(y+h-bh,1),round(slot*.52,1),round(bh,1),GREEN,"none",2)
-        if labels[i]:
-            text(round(x+(i+.5)*slot,1),y+h+14,labels[i],9,MUTED,400,"middle")
+def poly(points,color):
+    svg.append('<polygon points="'+ " ".join(f"{x:.1f},{y:.1f}" for x,y in points)+'" fill="'+color+'"/>')
+def line(x1,y1,x2,y2):
+    svg.append(f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{BORDER}" fill="none"/>')
 
-rect(0,0,900,760,BG,BG,0)
-text(20,33,"6-nithiss / GitHub metrics",22,BLUE,700)
-text(20,54,"PUBLIC ACTIVITY  ·  DAILY REFRESH  ·  IST",11,MUTED,600)
-text(880,33,NOW.strftime("%d %b %Y"),12,MUTED,400,"end")
-panel(20,73,420,150,"Account overview")
-metrics=[("Public repositories",user.get("public_repos",len(repos))),("Followers",user.get("followers",0)),("Stars received",sum(r.get("stargazers_count",0) for r in repos)),("Forks received",sum(r.get("forks_count",0) for r in repos))]
-for i,(k,v) in enumerate(metrics):
-    x=37+(i%2)*203;y=129+(i//2)*58
-    text(x,y,k,12,MUTED);text(x,y+24,v,23,TEXT,700)
-panel(460,73,420,150,"Recent public events")
-for i,(k,v) in enumerate([("Push events",kinds["PushEvent"]),("Pull request events",kinds["PullRequestEvent"]),("Issue events",kinds["IssuesEvent"]),("Total events",len(events))]):
-    x=477+(i%2)*203;y=129+(i//2)*58
-    text(x,y,k,12,MUTED);text(x,y+24,v,23,TEXT,700)
-panel(20,239,420,202,"Public activity by hour")
-text(37,286,"Event counts · local time (IST)",11,MUTED)
-chart(38,300,384,112,[hours[i] for i in range(24)],[f"{i:02}" if i%3==0 else "" for i in range(24)])
-panel(460,239,420,202,"Public activity by weekday")
-text(477,286,"Event counts · local time (IST)",11,MUTED)
-chart(478,300,384,112,[weekdays[i] for i in range(7)],["Mon","Tue","Wed","Thu","Fri","Sat","Sun"])
-panel(20,457,420,244,"Recent public activity · 12 weeks")
-text(37,504,"Public event history available from GitHub",11,MUTED)
-start=today-dt.timedelta(days=today.weekday()+77)
-peak=max(1,max(dates.values(),default=0))
-for week in range(12):
-    for day in range(7):
-        d=start+dt.timedelta(days=week*7+day)
-        n=dates[d]; x=54+week*29; y=526+day*20
-        c="#21262d" if not n else ["#0e4429","#006d32","#26a641","#39d353"][min(3,int(n/peak*3))]
-        if d>today:c=BG
-        rect(x,y,24,16,c,"none",3)
-for i,s in enumerate(["M","T","W","T","F","S","S"]):
-    text(43,538+i*20,s,10,MUTED,400,"end")
-text(37,686,"No event ≠ no contribution",10,MUTED)
-panel(460,457,420,244,"Languages in public repositories")
-total=sum(languages.values())
-if total:
-    colors=["#f1e05a","#3572a5","#e34c26","#563d7c","#89e051","#58a6ff"]
-    for i,(lang,n) in enumerate(languages.most_common(6)):
-        y=512+i*27
-        text(478,y,lang,12)
-        rect(590,y-11,200,11,"#21262d","none",3)
-        rect(590,y-11,max(1,round(n/total*200,1)),11,colors[i],"none",3)
-        text(862,y,f"{100*n/total:.1f}%",11,MUTED,400,"end")
+rect(0,0,900,535,BG)
+text(24,38,"@"+USER,25,BLUE,700)
+text(24,63,"Building what doesn't exist yet.",16,TEXT)
+text(875,36,"GITHUB / LIVE METRICS",11,MUTED,600,"end")
+text(875,58,NOW.strftime("%d %b %Y"),11,MUTED,400,"end")
+line(24,82,876,82)
+for i,(label,value) in enumerate([("Contributions",total if total is not None else "—"),("Active days",active if days else "—"),("Public repositories",user.get("public_repos","—")),("GitHub since",user.get("created_at","")[:4] or "—")]):
+    x=24+i*216
+    text(x,108,label,13,MUTED)
+    text(x,143,value,29,TEXT,700)
+line(24,165,876,165)
+text(24,191,"Contribution landscape",16,BLUE,600)
+text(875,191,"ROLLING YEAR / PUBLIC PROFILE",11,MUTED,400,"end")
+if days:
+    first=min(days)
+    first=first-dt.timedelta(days=(first.weekday()+1)%7)
+    last=max(days)
+    # Isometric geometry, newest weeks to the right.
+    for d,(level,count) in sorted(days.items()):
+        offset=(d-first).days
+        w,day=divmod(offset,7)
+        x=91+w*12.7-day*8.6
+        y=248+w*1.65+day*8.4
+        h=[0,5,12,22,34][min(4,max(0,level))]
+        top=["#21262d","#0e4429","#006d32","#26a641","#39d353"][min(4,max(0,level))]
+        a=(x,y-h); b=(x+11,y+2-h); c=(x+4,y+9-h); e=(x-7,y+7-h)
+        if h:
+            poly([e,c,(c[0],c[1]+h),(e[0],e[1]+h)],"#125b36")
+            poly([c,b,(b[0],b[1]+h),(c[0],c[1]+h)],"#0e4429")
+        poly([a,b,c,e],top)
+    text(24,405,first.strftime("%b %Y"),11,MUTED)
+    text(875,405,last.strftime("%b %Y"),11,MUTED,400,"end")
 else:
-    text(477,535,"No public source languages to report",13,MUTED)
-text(477,686,"Excludes forks and profile repository",10,MUTED)
-text(20,729,"Source: GitHub public API · Events are not commit totals · Private activity excluded",11,MUTED)
-text(20,746,"Recent event history may be limited by GitHub; missing history is not counted.",10,MUTED)
+    text(24,282,"Public contribution calendar unavailable",17,MUTED)
+    text(24,309,"GitHub's native calendar remains the source of truth.",13,MUTED)
+line(24,426,876,426)
+text(24,451,"Contribution visibility",15,BLUE,600)
+text(24,475,"Only counts visible on the public profile are included. Private repository details are never accessed.",12,MUTED)
+text(24,506,"Source: GitHub public profile and REST API  /  Daily refresh",11,MUTED)
 svg.append("</svg>")
 Path("github-metrics.svg").write_text("\n".join(svg),encoding="utf-8")
