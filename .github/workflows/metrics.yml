@@ -16,19 +16,16 @@ jobs:
   metrics:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    env:
-      HAS_METRICS_TOKEN: ${{ secrets.METRICS_READ_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Official Metrics renderer (authenticated)
+      - name: Official Metrics renderer (automatic GitHub token)
         id: official
-        if: env.HAS_METRICS_TOKEN == 'true'
         continue-on-error: true
         uses: lowlighter/metrics@latest
         with:
-          token: ${{ secrets.METRICS_READ_TOKEN }}
+          token: ${{ secrets.METRICS_READ_TOKEN || github.token }}
           committer_token: ${{ github.token }}
           user: 6-nithiss
           filename: contribution-landscape.svg
@@ -53,7 +50,7 @@ jobs:
           plugin_topics: yes
           plugin_topics_mode: icons
           plugin_topics_limit: 15
-          plugins_errors_fatal: no
+          plugins_errors_fatal: yes
           committer_message: 'Refresh official profile metrics [skip ci]'
       - name: Try official shared renderer (no personal token)
         if: steps.official.outcome != 'success'
