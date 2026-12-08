@@ -1,9 +1,3 @@
-<div align="center">
+![GitHub public contribution dashboard](./github-metrics.svg)
 
-### Building what doesn't exist yet.
-
-</div>
-
-![GitHub public activity dashboard](./github-metrics.svg)
-
-<sub>Public GitHub data · Daily refresh · Private activity excluded</sub>
+<sub>Updated daily · Publicly visible contribution counts only</sub>
