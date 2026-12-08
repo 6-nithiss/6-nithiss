@@ -1,27 +1,27 @@
 <div align="center">
+  <img src="./assets/profile-banner.svg" width="100%" alt="BUILD. BEYOND. — Building what doesn't exist yet." />
+</div>
 
-<img src="./assets/profile-banner.svg" width="100%" alt="6-NITHISS — independent developer" />
+### Hey, I'm Nithiss.
+
+I'm interested in the intersection of AI, software and human interaction — particularly systems that can see, interpret and respond to the world around them.
 
 **Building what doesn't exist yet.**
 
-`AI & ML` &nbsp;·&nbsp; `COMPUTER VISION` &nbsp;·&nbsp; `SOFTWARE ENGINEERING`
+---
 
+<img src="./assets/focus.svg" width="100%" alt="Focus: intelligence, perception and interaction." />
+
+### Current interests
+
+- Real-time gesture and motion recognition.
+- Accessible human–computer interfaces.
+- Running intelligent systems directly on devices.
+
+`Python` · `Machine Learning` · `Computer Vision` · `On-device AI`
+
+---
+
+<div align="center">
+  <sub>6 / N &nbsp; — &nbsp; WORK IN PROGRESS.</sub>
 </div>
-
----
-
-### What I'm building
-
-| Area | Focus |
-| :--- | :--- |
-| Artificial intelligence | Intelligent applications and machine learning |
-| Computer vision | Real-time motion and gesture recognition |
-| Accessibility | Technology that makes communication easier |
-
-### Currently exploring
-
-`Python` &nbsp; `Computer Vision` &nbsp; `On-device AI`
-
----
-
-<sub>Always learning. Always building.</sub>
