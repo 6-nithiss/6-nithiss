@@ -1,39 +1,72 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/identity-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/identity-light.svg">
-  <img alt="Nithis M | Building what doesn't exist yet." src="assets/identity-dark.svg" width="100%">
-</picture>
+<div align="center">
 
-I'm an Information Technology student at V.S.B. College of Engineering. I learn by building projects in AI, machine learning, web development and software engineering.
+<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=gradient&amp;customColorList=6,11,20&amp;height=190&amp;section=header&amp;text=Nithis%20M&amp;fontSize=48&amp;fontColor=ffffff&amp;fontAlignY=43" alt="Nithis M" width="100%"/>
 
-[LinkedIn](https://www.linkedin.com/in/nithis-m-a31a87420) · [GitHub](https://github.com/6-nithiss)
+**Building what doesn't exist yet.**
 
-## Selected work
+Information Technology student · AI & Machine Learning · Software Development
 
-### 01 / SignCore-AI
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-7C3AED?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white)](https://www.linkedin.com/in/nithis-m-a31a87420)
+[![GitHub](https://img.shields.io/badge/GitHub-5B21B6?style=for-the-badge&amp;logo=github&amp;logoColor=white)](https://github.com/6-nithiss)
 
-**Computer vision · Android · Research prototype**
+![Followers](https://img.shields.io/github/followers/6-nithiss?style=flat-square&amp;color=7C3AED)
+![Public repository stars](https://img.shields.io/github/stars/6-nithiss?style=flat-square&amp;color=8B5CF6)
 
-Exploring camera based sign language learning and offline recognition. The prototype tracks movement and compares gestures with a recorded reference. Reliable sign recognition and continuous translation are still development goals.
+</div>
 
-`Kotlin` `Python` `MediaPipe` `CameraX`
+## About me
 
-### 02 / Universal Reverse Engineering Tool (URET)
+Second year Information Technology student at V.S.B. College of Engineering. I enjoy exploring how software works and building projects around AI, computer vision, web development and reverse engineering.
 
-**Software analysis · Web · In development**
+Open to internships, learning opportunities and technical collaborations.
 
-Exploring a web interface for application inspection, static analysis and reverse engineering. The aim is to make software analysis easier to access and understand.
+## Featured projects
 
-Both project repositories are private while development continues.
+### SignCore-AI
 
-## Open experiment
+An Android project exploring sign language recognition, interactive learning and offline AI. Currently developing and evaluating recognition prototypes. Continuous translation remains a development goal.
+
+**Project tools:** Kotlin, Python, MediaPipe, CameraX, PyTorch, ONNX Runtime.
+
+### Universal Reverse Engineering Tool (URET)
+
+A web based project exploring application inspection, static analysis and reverse engineering for authorized software analysis.
+
+**Status:** Both projects are in development with private source repositories.
 
 ### Signal Lab
 
-A small browser experiment that compares raw pointer movement with a smoothed signal. It demonstrates exponential smoothing, not AI or camera tracking.
+A public browser experiment comparing raw pointer movement with a smoothed signal. It demonstrates exponential smoothing, not AI or camera tracking.
 
-[View the public experiment source](docs/index.html)
+[View the experiment source](docs/index.html)
 
-## How I work
+## Technology
 
-Research, prototype, test, refine. I use GitHub Actions for automated builds and AI tools to assist development while improving my programming fundamentals.
+<div align="center">
+
+**Languages & web fundamentals**
+
+<img src="https://skillicons.dev/icons?i=python,kotlin,html,css,js&amp;perline=5" alt="Python, Kotlin, HTML, CSS, JavaScript" />
+
+**Project tools & development**
+
+<img src="https://skillicons.dev/icons?i=pytorch,git,github,githubactions&amp;perline=5" alt="PyTorch, Git, GitHub, GitHub Actions" />
+
+</div>
+
+I encounter these technologies through project development and am continuing to build my programming fundamentals. I use AI tools to assist development, alongside testing and research.
+
+## Current focus
+
+- Computer vision and offline machine learning
+- Android and web development
+- Software analysis and reverse engineering
+- Automated builds and testing
+
+<div align="center">
+
+[LinkedIn](https://www.linkedin.com/in/nithis-m-a31a87420) · [GitHub](https://github.com/6-nithiss)
+
+<img src="https://capsule-render.vercel.app/api?type=waving&amp;color=gradient&amp;customColorList=6,11,20&amp;height=90&amp;section=footer" alt="" width="100%"/>
+
+</div>
