@@ -1,75 +1,30 @@
-name: GitHub Metrics
+name: Validate profile
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - '.github/workflows/metrics.yml'
-  schedule:
-    - cron: '17 3 * * *'
+      - README.md
+      - assets/identity-*.svg
+      - scripts/validate_profile.py
+      - docs/index.html
+      - .github/workflows/metrics.yml
+  pull_request:
+    paths:
+      - README.md
+      - assets/identity-*.svg
+      - scripts/validate_profile.py
+      - docs/index.html
+      - .github/workflows/metrics.yml
 permissions:
-  contents: write
-concurrency:
-  group: profile-metrics
-  cancel-in-progress: false
+  contents: read
 jobs:
-  metrics:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
-          fetch-depth: 0
-      - name: Official Metrics renderer (automatic GitHub token)
-        id: lowlightermetrics
-        continue-on-error: true
-        uses: lowlighter/metrics@v3.34
-        with:
-          token: ${{ secrets.METRICS_READ_TOKEN || github.token }}
-          committer_token: ${{ github.token }}
-          user: 6-nithiss
-          filename: contribution-landscape.svg
-          committer_branch: main
-          template: classic
-          base: header, activity, community, repositories, metadata
-          config_timezone: Asia/Kolkata
-          config_display: columns
-          config_animations: yes
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-          plugin_habits: yes
-          plugin_habits_facts: no
-          plugin_habits_charts: yes
-          plugin_languages: yes
-          plugin_languages_indepth: no
-          plugin_languages_details: percentage
-          plugin_languages_limit: 8
-          plugin_languages_sections: most-used
-          plugin_followup: yes
-          plugin_followup_sections: user
-          plugin_topics: yes
-          plugin_topics_mode: icons
-          plugin_topics_limit: 15
-          plugins_errors_fatal: yes
-          committer_message: 'Refresh official profile metrics [skip ci]'
-      - name: Publish fixed-width reference layout
-        if: steps.lowlightermetrics.outcome == 'success'
-        run: |
-          git pull --ff-only origin main
-          python3 scripts/split_metrics.py
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add metrics-overview.svg metrics-activity.svg
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Refresh two-column official metrics [skip ci]"
-          for attempt in 1 2 3; do
-            git pull --rebase origin main
-            if git push origin HEAD:main; then exit 0; fi
-            sleep 2
-          done
-          exit 1
-      - name: Report rendering failure
-        if: steps.lowlightermetrics.outcome != 'success'
-        run: |
-          echo "::error::Official Metrics rendering failed; keeping last good panels."
-          exit 1
+          persist-credentials: false
+      - name: Validate profile assets
+        run: python3 scripts/validate_profile.py

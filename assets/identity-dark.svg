@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" role="img" aria-labelledby="t d">
+<title id="t">6/N — Nithis M</title><desc id="d">Building what doesn't exist yet. Technical portfolio identity.</desc>
+<rect x="1" y="1" width="718" height="218" rx="13" fill="#10151a" stroke="#34424a" stroke-width="2"/>
+<path d="M24 50H696M24 180H696" stroke="#34424a"/>
+<circle cx="29" cy="28" r="4" fill="#c4f36b"/>
+<g font-family="Arial,Helvetica,sans-serif"><text x="42" y="33" font-size="16" font-weight="600" letter-spacing="1.5" fill="#aeb9c4">6/N  /  PERSONAL WORK</text><text x="26" y="106" font-size="53" font-weight="700" letter-spacing="-1.6" fill="#f0f3f5">Nithis M<tspan fill="#c4f36b">.</tspan></text><text x="28" y="148" font-size="25" font-weight="500" fill="#aeb9c4">Building what doesn't exist yet.</text><text x="27" y="204" font-size="17" font-weight="600" fill="#aeb9c4">AI  /  SOFTWARE  /  ENGINEERING</text></g>
+<g transform="translate(574 114)" fill="none"><circle r="52" fill="#151e22" stroke="#34424a"/><circle r="65" stroke="#34424a" stroke-dasharray="2 6"/><path d="M-71 0H71M0-70V70" stroke="#34424a"/><path d="M-32-37H-8L-26-18V6L-14 17H7L19 5V-9L7-20H-15" stroke="#c4f36b" stroke-width="5" stroke-linecap="square" stroke-linejoin="round"/><path d="M29-29L9 34" stroke="#c4f36b" stroke-width="3"/><circle cx="52" cy="0" r="3" fill="#c4f36b"/></g>
+</svg>
